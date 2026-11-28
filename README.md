@@ -5,10 +5,9 @@ Proyecto del curso **1ASI0787 Base de Datos** (UPC, periodo 2026-20, NRC 15622).
 HomoRed es una plataforma que conecta a bancos de sangre, hospitales, donantes y voluntarios para seguir cada unidad de sangre desde la colecta hasta su entrega al hospital. Este repositorio contiene la implementación de su base de datos con dos enfoques:
 
 - **Relacional:** SQL Server (22 tablas).
-- **No relacional:** MongoDB (3 colecciones validadas con `$jsonSchema`).
+- **No relacional:** MongoDB (3 colecciones validadas con `$jsonSchema` y 10 consultas de consulta/agregación).
 
 ## Estructura
-
 ```
 ├── SQL-Server/
 │   ├── 01_creacion_redvital.sql        # Crea la base RedVital, tablas, restricciones e índices
@@ -16,6 +15,7 @@ HomoRed es una plataforma que conecta a bancos de sangre, hospitales, donantes y
 └── Mongo_DB/
     ├── 03_creacion_redvital_mongo.js   # Crea la base redvital, colecciones, validadores e índices
     └── 04_carga_datos_redvital_mongo.js # Inserta 53 documentos y prueba el validador
+    └── 05_consultas_redvital_mongo.js   # 10 consultas (find y aggregate) sobre solicitudes, donantes y unidades_sangre
 ```
 
 ## Cómo ejecutar
@@ -30,6 +30,7 @@ Desde una terminal, en la carpeta `Mongo_DB/`:
 ```bash
 mongosh 03_creacion_redvital_mongo.js
 mongosh 04_carga_datos_redvital_mongo.js
+mongosh 05_consultas_redvital_mongo.js
 ```
 
 También se puede pegar el contenido de cada archivo en la pestaña **Mongosh** de MongoDB Compass.
